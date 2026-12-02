@@ -53,6 +53,7 @@ Every "Get ScaNoa" button opens a **contact form pop-up** for stores and partner
 - **CSS3:** custom properties, Grid and Flexbox
 - **JavaScript:** plain JavaScript, no frameworks or libraries
 - **Fonts:** Space Grotesk and Inter, from Google Fonts
+- **Google Sheets + Google Apps Script:** stores the messages sent through the contact form
 
 No build step or dependencies.
 
@@ -64,6 +65,9 @@ ScaNoa-landingPage/
 ├── styles.css          All styling
 ├── script.js           Loading screen, navigation, animations, size demo, video, contact pop-up and form
 ├── README.md
+├── google-sheet/
+│   └── Code.gs             Saves contact form messages to our Google Sheet
+├── Team/                   Team member photos
 └── assets/
     ├── logo-full.webp      Full logo with tagline
     ├── logo-mark.webp      Logo emblem

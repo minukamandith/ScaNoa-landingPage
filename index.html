@@ -9,6 +9,7 @@
     content="ScaNoa is a smart fitting mirror for clothing stores. Shoppers scan once, drop their picks on the tray, and see which size fits — before the fitting room.">
   <meta name="theme-color" content="#05070b">
 
+  <!-- What WhatsApp, Facebook, LinkedIn etc. show when someone shares the link -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="ScaNoa — Find your fit. Skip the queue.">
   <meta property="og:description" content="The smart fitting mirror that tells shoppers which size fits — in seconds.">
@@ -16,10 +17,13 @@
   <meta property="og:url" content="https://scanoa.lk/">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Browser tab icon: the SVG switches between light and dark versions to match the browser theme -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-light.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Start downloading the loading-screen logo straight away so it appears instantly -->
   <link rel="preload" as="image" href="assets/logo-full.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,21 +35,26 @@
 </head>
 
 <body>
-  <!-- Loading screen -->>
+
+  <!-- Loading screen: shows the logo while the page loads, then script.js fades it out -->
   <div class="intro" role="status" aria-label="Loading ScaNoa">
     <div class="intro__glow"></div>
     <img class="intro__logo" src="assets/logo-full.webp" alt="" width="1200" height="1150">
     <div class="intro__bar"><span></span></div>
   </div>
+
+  <!-- Lets keyboard users jump past the menu straight to the content -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
+
+  <!-- ============ NAVIGATION ============ -->
   <header class="nav" id="top">
     <div class="wrap nav__inner">
       <a href="#main" class="brand" aria-label="ScaNoa home">
         <img class="brand__mark" src="assets/logo-mark.webp" alt="" width="470" height="512">
         <img class="brand__word" src="assets/logo-word.svg" alt="ScaNoa" width="1497" height="254">
       </a>
+
       <nav class="nav__links" aria-label="Primary">
         <a href="#how">How it works</a>
         <a href="#video">Watch</a>
@@ -54,11 +63,16 @@
         <a href="#team">Team</a>
         <a href="#faq">FAQ</a>
       </nav>
+
       <a href="#contact" class="btn btn--primary btn--sm nav__cta">Get ScaNoa</a>
+
+      <!-- Menu button, only shown on phones and tablets -->
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span>
       </button>
     </div>
+
+    <!-- Drop-down menu for phones and tablets -->
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <a href="#how">How it works</a>
       <a href="#video">Watch</a>
@@ -70,24 +84,31 @@
     </nav>
   </header>
 
+
   <main id="main">
 
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO: the first screen visitors see ============ -->
     <section class="hero">
+      <!-- background decoration: two glows and the moving scan line -->
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
       <div class="hero__laser" aria-hidden="true"></div>
+
       <div class="wrap hero__center">
         <h1 class="hero__brand reveal">
           <img class="hero__word" src="assets/logo-word.svg" alt="ScaNoa" width="1497" height="254"
             fetchpriority="high">
         </h1>
+
         <p class="lead reveal">The smart fitting mirror that tells shoppers which size fits — before they ever step into
           a fitting room. One quick scan, and no more carrying three sizes in to find the right one.</p>
+
         <div class="hero__ctas reveal">
           <a href="#contact" class="btn btn--primary">Get ScaNoa for your store</a>
           <a href="#how" class="btn btn--ghost">See how it works</a>
         </div>
+
+        <!-- Appears once the visitor starts scrolling (see script.js, part 4) -->
         <ul class="hero__stats" data-scroll-reveal>
           <li><b>AI</b><span>Body scan</span></li>
           <li><b>RFID</b><span>Instant garment ID</span></li>
@@ -96,53 +117,72 @@
       </div>
     </section>
 
-    <!-- ============ TICKER ============ -->
+
+    <!-- ============ TICKER: phrases scrolling sideways ============ -->
+    <!-- The list is written twice so the loop looks endless. aria-hidden stops screen readers reading it twice. -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>No queues</span><span>No guesswork</span><span>No repeat try-ons</span><span>Your size in
-          seconds</span><span>Shop with confidence</span>
-        <span>No queues</span><span>No guesswork</span><span>No repeat try-ons</span><span>Your size in
-          seconds</span><span>Shop with confidence</span>
+        <span>No queues</span>
+        <span>No guesswork</span>
+        <span>No repeat try-ons</span>
+        <span>Your size in seconds</span>
+        <span>Shop with confidence</span>
+        <span>No queues</span>
+        <span>No guesswork</span>
+        <span>No repeat try-ons</span>
+        <span>Your size in seconds</span>
+        <span>Shop with confidence</span>
       </div>
     </div>
 
-    <!-- ============ PROBLEM ============ -->
+
+    <!-- ============ THE PROBLEM ============ -->
     <section class="section" id="problem">
       <div class="wrap">
         <div class="section__head reveal">
           <p class="eyebrow">Sound familiar?</p>
           <h2>Shopping for clothes shouldn't feel like work.</h2>
         </div>
+
         <div class="grid grid--3">
           <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
-              </svg></div>
+              </svg>
+            </div>
             <h3>The fitting-room line</h3>
             <p>Saturday afternoon, five people ahead of you, and an arm full of clothes you're not even sure about.</p>
           </article>
+
           <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
                 <path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14" />
                 <circle cx="12" cy="17.5" r=".6" />
                 <circle cx="12" cy="12" r="9" />
-              </svg></div>
+              </svg>
+            </div>
             <h3>"Am I an M or an L?"</h3>
             <p>Every brand sizes differently. The label says M, but will it actually fit <em>you</em>?</p>
           </article>
+
           <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
                 <path d="M4 4v6h6" />
                 <path d="M20 20v-6h-6" />
                 <path d="M5 15a8 8 0 0 0 14 3M19 9A8 8 0 0 0 5 6" />
-              </svg></div>
+              </svg>
+            </div>
             <h3>Back out, try again</h3>
             <p>Wrong size. Get dressed, find another, queue again. Most of us just give up and leave.</p>
           </article>
         </div>
       </div>
     </section>
+
 
     <!-- ============ HOW IT WORKS ============ -->
     <section class="section section--alt" id="how">
@@ -154,11 +194,13 @@
               width="1376" height="768" loading="lazy">
           </div>
         </div>
+
         <div class="split__copy">
           <div class="section__head section__head--left reveal">
             <p class="eyebrow">How it works</p>
             <h2>Three steps. Zero hassle.</h2>
           </div>
+
           <ol class="steps">
             <li class="reveal">
               <span class="steps__n">01</span>
@@ -188,9 +230,8 @@
       </div>
     </section>
 
+
     <!-- ============ VIDEO ============ -->
-    <!-- To add your video: paste the YouTube video ID into data-youtube-id below.
-         e.g. for https://www.youtube.com/watch?v=dQw4w9WgXcQ the ID is dQw4w9WgXcQ -->
     <section class="section" id="video">
       <div class="wrap">
         <div class="section__head reveal">
@@ -198,19 +239,26 @@
           <h2>See ScaNoa in action.</h2>
           <p class="sub">From scan to the perfect size in under a minute.</p>
         </div>
-        <div class="video reveal" data-youtube-id="">
+
+        <!-- data-youtube-id is the code at the end of the YouTube link (…watch?v=THIS).
+             script.js only loads the real YouTube player when the button is clicked. -->
+        <div class="video reveal" data-youtube-id="dcS0xhu6OCM">
           <button class="video__poster" type="button" aria-label="Play the ScaNoa video">
             <img src="assets/fit-screen.webp" alt="" width="1376" height="768" loading="lazy">
-            <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24">
+            <span class="video__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
-              </svg></span>
+              </svg>
+            </span>
             <span class="video__label">Watch the video</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ============ DEMO ============ -->
+
+    <!-- ============ SIZE DEMO ============ -->
+    <!-- The controls are here; script.js (part 5) works out the fit and fills in the result panel -->
     <section class="section section--alt" id="demo">
       <div class="wrap">
         <div class="section__head reveal">
@@ -244,10 +292,12 @@
                 <button type="button" role="radio" aria-checked="true" data-garment="shirt">Linen shirt</button>
                 <button type="button" role="radio" aria-checked="false" data-garment="tee">Slim T-shirt</button>
               </div>
-              <div class="seg seg--sizes" role="radiogroup" aria-label="Size" id="sizeSeg"></div>
+              <!-- the S / M / L / XL buttons are added here by script.js -->
+              <div class="seg" role="radiogroup" aria-label="Size" id="sizeSeg"></div>
             </fieldset>
           </div>
 
+          <!-- aria-live makes screen readers announce the new result whenever it changes -->
           <div class="demo__result" aria-live="polite">
             <div class="result__top">
               <div>
@@ -264,13 +314,15 @@
       </div>
     </section>
 
-    <!-- ============ FOR SHOPPERS / STORES ============ -->
+
+    <!-- ============ FOR SHOPPERS AND STORES ============ -->
     <section class="section" id="stores">
       <div class="wrap">
         <div class="section__head reveal">
           <p class="eyebrow">Made for both sides of the counter</p>
           <h2>Better for shoppers. Better for stores.</h2>
         </div>
+
         <div class="audience">
           <article class="aud reveal">
             <span class="tag">For shoppers</span>
@@ -282,6 +334,7 @@
               <li>Buy with confidence</li>
             </ul>
           </article>
+
           <article class="aud aud--store reveal">
             <span class="tag">For stores</span>
             <h3>Turn fitting rooms into a highlight.</h3>
@@ -297,7 +350,8 @@
       </div>
     </section>
 
-    <!-- ============ SHOWCASE + PRIVACY ============ -->
+
+    <!-- ============ PRIVACY ============ -->
     <section class="section section--alt" id="privacy">
       <div class="wrap split split--rev">
         <div class="split__copy">
@@ -306,18 +360,23 @@
             <h2>Your scan is yours. And then it's gone.</h2>
             <p class="sub">A smart mirror should be trusted first. ScaNoa is built around three simple promises.</p>
           </div>
+
           <ul class="promises">
-            <li class="reveal"><span class="promises__n">1</span>
+            <li class="reveal">
+              <span class="promises__n">1</span>
               <div><b>Nothing happens without your OK.</b> You choose to start a scan.</div>
             </li>
-            <li class="reveal"><span class="promises__n">2</span>
+            <li class="reveal">
+              <span class="promises__n">2</span>
               <div><b>No photos are kept.</b> Only the measurements needed to check your fit.</div>
             </li>
-            <li class="reveal"><span class="promises__n">3</span>
+            <li class="reveal">
+              <span class="promises__n">3</span>
               <div><b>Wiped when you walk away.</b> Your data is deleted the moment your session ends.</div>
             </li>
           </ul>
         </div>
+
         <div class="split__media reveal">
           <div class="frame">
             <img src="assets/fit-screen.webp"
@@ -328,8 +387,9 @@
       </div>
     </section>
 
+
     <!-- ============ TEAM ============ -->
-    <section class="section section--alt" id="team">
+    <section class="section" id="team">
       <div class="wrap">
         <div class="section__head reveal">
           <p class="eyebrow">The team</p>
@@ -337,102 +397,125 @@
           <p class="sub">A team of computer science students building a faster, smarter way to find the right fit.</p>
         </div>
 
+        <!-- Each <article> is one team member. The CSS lays them out 3 per row on computers and 2 on phones. -->
         <div class="team-grid">
-
-          <!-- ONE MEMBER: copy this whole <article> block for each person -->
           <article class="person reveal">
-            <div class="person__photo"><span class="person__initials">MM</span></div>
+            <div class="person__photo"><img src="Team/minuka.png" alt="Minuka Mandith"></div>
             <h3>Minuka Mandith</h3>
-            <p>Team Lead</p>
+            <p>AI/ML Engineer</p>
             <div class="person__links">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                  viewBox="0 0 24 24">
+              <a href="https://www.linkedin.com/in/minukamandith/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
                   <rect x="3" y="3" width="18" height="18" rx="3" />
                   <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
-                </svg></a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
+                </svg>
+              </a>
+              <a href="https://github.com/minukamandith" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
                   <path
                     d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg></a>
-            </div>
-          </article>
-          <!-- END OF ONE MEMBER -->
-          <article class="person reveal">
-            <div class="person__photo"><span class="person__initials">IE</span></div>
-            <h3>Inuka Ematiyagoda</h3>
-            <p>Team Lead</p>
-            <div class="person__links">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
-                </svg></a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
-                  <path
-                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg></a>
-            </div>
-          </article>
-          <article class="person reveal">
-            <div class="person__photo"><span class="person__initials">TP</span></div>
-            <h3>Thisal Pathirana</h3>
-            <p>Team Lead</p>
-            <div class="person__links">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
-                </svg></a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
-                  <path
-                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg></a>
-            </div>
-          </article>
-          <article class="person reveal">
-            <div class="person__photo"><span class="person__initials">SW</span></div>
-            <h3>Sanudhi Wimalasena</h3>
-            <p>Team Lead</p>
-            <div class="person__links">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
-                </svg></a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
-                  <path
-                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg></a>
-            </div>
-          </article>
-          <article class="person reveal">
-            <div class="person__photo"><span class="person__initials">SP</span></div>
-            <h3>Sihara Perera</h3>
-            <p>Team Lead</p>
-            <div class="person__links">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
-                </svg></a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24">
-                  <path
-                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                </svg></a>
+                </svg>
+              </a>
             </div>
           </article>
 
+          <article class="person reveal">
+            <div class="person__photo"><img src="Team/inuka.png" alt="Inuka Ematiyagoda"></div>
+            <h3>Inuka Ematiyagoda</h3>
+            <p>Database & Data Engineer</p>
+            <div class="person__links">
+              <a href="https://www.linkedin.com/in/inuka-ematiyagoda-aba3a6309/" target="_blank" rel="noopener"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
+                </svg>
+              </a>
+              <a href="https://github.com/inukaema" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="person reveal">
+            <div class="person__photo"><img src="Team/thisal.png" alt="Thisal Pathirana"></div>
+            <h3>Thisal Pathirana</h3>
+            <p>Backend Developer</p>
+            <div class="person__links">
+              <a href="https://www.linkedin.com/in/thisal-pathirana-852455284/" target="_blank" rel="noopener"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
+                </svg>
+              </a>
+              <a href="https://github.com/thisalpathirana" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="person reveal">
+            <div class="person__photo"><img src="Team/sanudhi.png" alt="Sanudhi Wimalasena"></div>
+            <h3>Sanudhi Wimalasena</h3>
+            <p>Frontend Developer (UI/UX)</p>
+            <div class="person__links">
+              <a href="https://www.linkedin.com/in/sanudhi-wimalasena-a9905136b/" target="_blank" rel="noopener"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
+                </svg>
+              </a>
+              <a href="https://github.com/sanudhiwimalasena" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="person reveal">
+            <div class="person__photo"><img src="Team/sihara.png" alt="Sihara Perera"></div>
+            <h3>Sihara Perera</h3>
+            <p>DevOps & Integration Engineer</p>
+            <div class="person__links">
+              <a href="https://www.linkedin.com/in/sihara-perera-871105357/" target="_blank" rel="noopener"
+                aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
+                </svg>
+              </a>
+              <a href="https://github.com/kulanisihara" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                </svg>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+
     <!-- ============ FAQ ============ -->
-    <section class="section" id="faq">
+    <!-- <details> and <summary> are built-in HTML: they open and close on click without any JavaScript -->
+    <section class="section section--alt" id="faq">
       <div class="wrap wrap--narrow">
         <div class="section__head reveal">
           <p class="eyebrow">Questions</p>
           <h2>Good to know.</h2>
         </div>
+
         <div class="faq">
           <details class="reveal">
             <summary>Do shoppers need to change clothes to be scanned?</summary>
@@ -458,10 +541,13 @@
 
   </main>
 
+
   <!-- ============ CONTACT POP-UP ============ -->
-  <!-- Opens from every "Get ScaNoa" button (any link to #contact). -->
+  <!-- Hidden until any "#contact" link is clicked (script.js, part 7).
+       Anything with data-close-contact closes it: the X button and the dark backdrop. -->
   <div class="modal" id="contact" hidden>
     <div class="modal__backdrop" data-close-contact></div>
+
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
       <button class="modal__close" type="button" aria-label="Close" data-close-contact>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -473,7 +559,9 @@
       <h2 id="contactTitle">Less waiting. <span class="grad">Smarter fitting.</span></h2>
       <p class="sub">Bring ScaNoa to your store. Tell us a little about your business and we'll be in touch.</p>
 
-      <form class="form modal__form" id="contactForm" data-endpoint="" data-mailto="hello@scanoa.lk" novalidate>
+      <!-- Messages are saved in our Google Sheet. data-endpoint is the web address of the
+           Google Apps Script that receives them (google-sheet/Code.gs). See script.js, part 8. -->
+      <form class="form" id="contactForm" data-endpoint="https://script.google.com/macros/s/AKfycbzluW8SaPn07VIuTcl_NwHLxgJgkY2A0gtB5q6rbUh3n3vWTLoE_q9A-iHrk6HCxKMHNA/exec" novalidate>
         <div class="form__row">
           <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
           <label>Store / company<input name="store" autocomplete="organization" placeholder="Store name"></label>
@@ -491,41 +579,45 @@
     </div>
   </div>
 
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="wrap footer__grid">
-      <div class="footer__col footer__col--brand">
-        <a href="#main" class="footer__logo" aria-label="ScaNoa home"><img src="assets/logo-full.webp"
-            alt="ScaNoa — Try before you change" width="1200" height="1150" loading="lazy"></a>
+      <div class="footer__col--brand">
+        <a href="#main" class="footer__logo" aria-label="ScaNoa home">
+          <img src="assets/logo-full.webp" alt="ScaNoa — Try before you change" width="1200" height="1150"
+            loading="lazy">
+        </a>
         <p class="footer__about">ScaNoa is a smart fitting mirror for clothing stores. A quick body scan and an RFID
           tray tell shoppers which size fits, before the fitting room.</p>
-        <!-- Social links: replace each href with your profile URL. Delete any you don't use. -->
+
+        <!-- Social media: replace each link with ScaNoa's real profile -->
         <nav class="socials" aria-label="ScaNoa on social media">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://www.instagram.com/scanoa.lk?jplx=c2hvaG12ZjFqcnZu&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" class="fill" />
             </svg>
           </a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <a href="https://www.facebook.com/share/19rZJnFH7b/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
             <svg viewBox="0 0 24 24">
               <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z" />
             </svg>
           </a>
-          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <a href="https://www.tiktok.com/@scanoa.lk?_r=1&_t=ZS-9BnVZyAbrKm" target="_blank" rel="noopener" aria-label="TikTok">
             <svg viewBox="0 0 24 24">
               <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
               <path d="M14 3c.4 2.6 2.2 4.4 5 4.6" />
             </svg>
           </a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <a href="https://www.youtube.com/@ScaNoa" target="_blank" rel="noopener" aria-label="YouTube">
             <svg viewBox="0 0 24 24">
               <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
               <path d="M10 9.2v5.6l4.8-2.8z" class="fill" />
             </svg>
           </a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/company/scanoa/home/?viewAsMember=true" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.5 17 13v4" />
@@ -557,16 +649,20 @@
 
         <div class="footer__col">
           <h3>Contact</h3>
-
           <ul class="footer__contact">
-            <!--<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:hello@scanoa.lk">hello@scanoa.lk</a></li>-->
-            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-              </svg><a href="tel:+94788144114">+94 78 814 4114</a></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+              </svg>
+              <a href="tel:+94788144114">+94 78 814 4114</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
                 <circle cx="12" cy="10" r="2.5" />
-              </svg><span>Colombo, Sri Lanka</span></li>
+              </svg>
+              <span>Colombo, Sri Lanka</span>
+            </li>
           </ul>
           <a href="#contact" class="btn btn--primary btn--sm footer__cta">Get ScaNoa for your store</a>
         </div>
